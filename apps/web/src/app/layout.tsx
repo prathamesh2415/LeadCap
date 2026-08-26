@@ -18,7 +18,7 @@ const display = Source_Serif_4({
 export const metadata: Metadata = {
   title: "RupeeRisk — risk hai toh ishq hai",
   description:
-    "Free NSE Mausam: Nifty trend, sector heat. Pro unlocks setups, ideas, ATH — ₹99/month.",
+    "Free NSE Market Outlook: Nifty trend, sector heat. Pro unlocks setups, ideas, ATH — ₹99/month.",
   icons: {
     icon: "/brand/rupeerisk-icon.png",
     apple: "/brand/rupeerisk-icon.png",

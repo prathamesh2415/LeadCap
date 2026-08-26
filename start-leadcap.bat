@@ -88,5 +88,5 @@ echo  Web     http://localhost:3000
 echo  Health  http://localhost:3000/api/ops/health
 echo ============================================================
 timeout /t 4 >nul
-start "" "http://localhost:3000/mausam"
+start "" "http://localhost:3000/mohol"
 endlocal

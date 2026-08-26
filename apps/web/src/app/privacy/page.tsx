@@ -98,7 +98,7 @@ export default function PrivacyPage() {
         <LegalUl
           items={[
             "To create and secure your account and authenticate sessions",
-            "To provide SaaS features you request (Mausam, Pro desk, paper, billing)",
+            "To provide SaaS features you request (Mohol, Pro desk, paper, billing)",
             "To process payments, invoices, renewals, cancellations, and prevent fraud",
             "To enforce device limits and investigate abuse",
             "To send transactional emails (receipts, reset, expiry) — not unrelated spam",

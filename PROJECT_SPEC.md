@@ -1,6 +1,6 @@
 # RupeeRisk — NSE stock-market decision desk
 
-RupeeRisk is a SaaS trading-decision dashboard for the **Indian stock market (NSE)**: Mausam (free), Pro setups with entry/stop/rupee risk, Ideas screener, ATH leaders, and paper practice.
+RupeeRisk is a SaaS trading-decision dashboard for the **Indian stock market (NSE)**: Mohol (free), Pro setups with entry/stop/rupee risk, Ideas screener, ATH leaders, and paper practice.
 
 ## Goals
 

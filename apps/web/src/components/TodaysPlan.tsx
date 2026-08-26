@@ -266,7 +266,7 @@ export function TodaysPlan({
 
       <p className="text-center text-sm text-slate-soft">
         Want the underlying math?{" "}
-        <Link href="/mausam" className="font-medium text-brand underline">
+        <Link href="/mohol" className="font-medium text-brand underline">
           Open market details
         </Link>
         {" · "}

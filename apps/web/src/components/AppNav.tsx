@@ -6,10 +6,11 @@ import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { MARKET_STATE_LABEL, type MarketState } from "@sepa/shared";
 import { BrandMark } from "@/components/BrandMark";
+import { OUTLOOK } from "@/lib/saas/constants";
 
 /** Free for everyone (incl. non-subscribers) */
 const freeLinks = [
-  { href: "/mausam", label: "Mausam" },
+  { href: OUTLOOK.href, label: OUTLOOK.shortName },
   { href: "/setups", label: "Setups" },
 ];
 
@@ -84,12 +85,12 @@ export function AppNav() {
 
   const mobilePrimary = isPro
     ? [
-        { href: "/mausam", label: "Mausam" },
+        { href: OUTLOOK.href, label: OUTLOOK.shortName },
         { href: "/today", label: "Today" },
         { href: "/screener", label: "Ideas" },
       ]
     : [
-        { href: "/mausam", label: "Mausam" },
+        { href: OUTLOOK.href, label: OUTLOOK.shortName },
         { href: "/setups", label: "Setups" },
         { href: "/signup", label: "₹99" },
       ];
@@ -99,7 +100,7 @@ export function AppNav() {
       <header className="sticky top-0 z-30 border-b border-slate-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <BrandMark href={isPro ? "/today" : "/mausam"} size="sm" />
+            <BrandMark href={isPro ? "/today" : OUTLOOK.href} size="sm" />
             {label && (
               <span
                 className={clsx(
@@ -112,7 +113,7 @@ export function AppNav() {
             )}
             {showPaywallCta && (
               <span className="rounded-full bg-canvas-muted px-2.5 py-1 text-xs text-slate-soft">
-                Free Mausam
+                Free {OUTLOOK.shortName}
               </span>
             )}
           </div>

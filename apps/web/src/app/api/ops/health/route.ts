@@ -60,7 +60,10 @@ export async function GET() {
         db: "unreachable",
         latencyMs: Date.now() - started,
         error: err instanceof Error ? err.message : "Database error",
-        hint: "On Vercel: set DATABASE_URL to Neon (sslmode=require), AUTH_SECRET (32+ chars), AUTH_DISABLED=0. Then run db:deploy and db:seed against Neon.",
+        hint:
+          /does not exist|P2021/i.test(err instanceof Error ? err.message : "")
+            ? "Neon is empty. On your PC double-click setup-neon.bat and paste the Neon connection string (real password). That creates tables + admin. Then refresh this URL — no Vercel redeploy needed."
+            : "On Vercel: set DATABASE_URL to Neon (sslmode=require), AUTH_SECRET (32+ chars), AUTH_DISABLED=0. Then run setup-neon.bat against Neon.",
       },
       { status: 503 },
     );

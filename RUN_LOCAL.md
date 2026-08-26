@@ -46,9 +46,9 @@ Expires overdue Pro + queues 3-day expiry reminder emails (EmailOutbox until SMT
 
 Rules: opens only in Confirmed uptrend / Uptrend under pressure; closes at stop or ~2R target. **Never real broker orders.**
 
-## Mausam commodities (Gold / Silver)
+## Mohol commodities (Gold / Silver)
 
-Worker lazy-loads GOLD/SILVER on first Mausam visit (`GET /commodities/climate`), or force:
+Worker lazy-loads GOLD/SILVER on first Mohol visit (`GET /commodities/climate`), or force:
 
 ```bat
 curl -X POST "http://localhost:8000/jobs/ingest-commodities?days=400"
@@ -64,7 +64,7 @@ Same database also has market tables copied from `sepa.db`: `stocks`, `price_bar
 
 ## Vercel (Next.js web only)
 
-The Python worker cannot run on Vercel. Mausam / screener still need a worker host (your PC, Railway, or Render) and `WORKER_API_URL` pointing at it.
+The Python worker cannot run on Vercel. Mohol / screener still need a worker host (your PC, Railway, or Render) and `WORKER_API_URL` pointing at it.
 
 ### Why login fails on Vercel (checklist)
 
@@ -83,12 +83,7 @@ Then:
 1. **DATABASE_URL** must be that **Neon** URL, not `localhost`.
 2. **AUTH_SECRET** — at least 32 characters (`openssl rand -base64 48`). Redeploy after adding it.
 3. **AUTH_DISABLED=0**
-4. **Users exist** on that Neon DB. From your PC, with Neon `DATABASE_URL` in `apps/web/.env`:
-
-```bat
-npm run db:deploy -w @sepa/web
-npm run db:seed -w @sepa/web
-```
+4. **Users exist** on that Neon DB. Double-click **`setup-neon.bat`** and paste the Neon connection string (real password). That creates tables + `admin` / `LeadCapAdmin!99`. Do **not** type users by hand in the Neon SQL editor (passwords must be hashed).
 
 Then log in with `admin` / `LeadCapAdmin!99` (change after first login).
 

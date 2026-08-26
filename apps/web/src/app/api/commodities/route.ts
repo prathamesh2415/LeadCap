@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 const WORKER = process.env.WORKER_API_URL ?? "http://localhost:8000";
 
-/** Public proxy — Mausam commodity climate (lazy-ingests GOLD/SILVER on worker). */
+/** Public proxy — Mohol commodity climate (lazy-ingests GOLD/SILVER on worker). */
 export async function GET() {
   try {
     const res = await fetch(`${WORKER}/commodities/climate`, { cache: "no-store" });

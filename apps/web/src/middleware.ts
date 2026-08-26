@@ -17,6 +17,8 @@ const PUBLIC_EXACT = new Set([
   "/access-denied",
   "/pulse",
   "/mausam",
+  "/mohol",
+  "/outlook",
   "/welcome",
   "/setups",
 ]);
@@ -44,6 +46,8 @@ const PUBLIC_PREFIXES = [
 const NON_SUB_ALLOWED_PREFIXES = [
   "/pulse",
   "/mausam",
+  "/mohol",
+  "/outlook",
   "/setups",
   "/welcome",
   "/subscribe",

@@ -66,7 +66,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Phase 1 features
 
 - Daily EOD OHLCV ingestion (yfinance, `.NS` symbols)
-- **Mausam**: index stages, breadth, distribution days, follow-through, composite Market State
+- **Mohol**: index stages, breadth, distribution days, follow-through, composite Market State
 - **Screener**: Minervini 8-point Trend Template + RS rating (≥70 default filter)
 - Settings for capital / risk % (used by later position sizing)
 

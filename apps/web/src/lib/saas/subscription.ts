@@ -165,7 +165,7 @@ export async function expireStaleSubscriptions(): Promise<number> {
       bodyText: [
         `Hi ${sub.user.username},`,
         "",
-        "Your RupeeRisk Pro period ended. Mausam stays free.",
+        "Your RupeeRisk Pro period ended. Mohol stays free.",
         "Renew to unlock live buy zones, stops, and rupee risk again: /subscribe",
       ].join("\n"),
       meta: { userId: sub.userId },

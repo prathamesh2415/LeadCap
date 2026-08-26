@@ -67,7 +67,7 @@ export default function TermsPage() {
         <LegalH3>2.1 What we provide</LegalH3>
         <LegalUl
           items={[
-            "Access to software features (e.g. Mausam, screeners, setups, paper practice) as described on the site",
+            "Access to software features (e.g. Mohol, screeners, setups, paper practice) as described on the site",
             "Account, subscription, and billing administration for the SaaS",
             "Educational / informational framing of technical concepts",
           ]}

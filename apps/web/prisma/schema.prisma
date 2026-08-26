@@ -237,6 +237,12 @@ model UserSettings {
   autoPaperMinRs       Float    @default(70)
   autoPaperLastRunAt   DateTime?
   autoPaperLastSummary String?
+  /// GTM onboarding / feedback
+  onboardingChecklistDone Boolean  @default(false)
+  weekFeedbackScore       Int?
+  weekFeedbackText        String?
+  weekFeedbackAt          DateTime?
+  weekReviewPromptShown   Boolean  @default(false)
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 }
@@ -278,6 +284,13 @@ model Invoice {
   planCode      String
   periodStart   DateTime?
   periodEnd     DateTime?
+  /// Tax breakout (amountInr is customer total paid)
+  taxableInr    Float?
+  cgstInr       Float?
+  sgstInr       Float?
+  gstRatePct    Float?
+  sellerGstin   String?
+  htmlSnapshot  String?  @db.Text
   createdAt     DateTime @default(now())
 
   @@index([userId, createdAt])
@@ -296,6 +309,7 @@ model EmailOutbox {
   toEmail   String
   subject   String
   bodyText  String
+  bodyHtml  String?     @db.Text
   template  String
   status    EmailStatus @default(PENDING)
   meta      Json?

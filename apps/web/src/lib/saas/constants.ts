@@ -39,9 +39,10 @@ export const PLAN = {
 export const AUTH_COOKIE = "rupeerisk_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 days
 
-/** Free market-climate page (was Pulse) */
-export const MAUSAM = {
-  name: "Mausam",
-  href: "/mausam",
-  blurb: "Today’s NSE climate — Nifty stage, breadth, and sector heat",
+/** Free market-climate page (was Pulse / Mausam / Mohol) */
+export const OUTLOOK = {
+  name: "Market Outlook",
+  shortName: "Outlook",
+  href: "/outlook",
+  blurb: "Today’s NSE outlook — Nifty stage, breadth, and sector heat",
 } as const;

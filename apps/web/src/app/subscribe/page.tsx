@@ -120,7 +120,7 @@ export default function SubscribePage() {
       <h1 className="mt-6 font-display text-3xl">Unlock live setups</h1>
       <p className="mt-2 text-slate-body">
         Hi {me.user?.username} — for ₹{PLAN.amountInr}/month you get live buy zones, stop-loss, and
-        rupee risk sized to your account. Mausam (Nifty trend + hitmap) stays free.
+        rupee risk sized to your account. Mohol (Nifty trend + hitmap) stays free.
       </p>
       <div className="panel mt-8 space-y-3 p-6">
         <p className="font-display text-4xl">₹{PLAN.amountInr}</p>

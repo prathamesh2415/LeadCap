@@ -6,7 +6,7 @@ See chat / original Cursor build prompt for the complete SEPA dashboard specific
 
 | Phase | Status | Notes |
 |-------|--------|--------|
-| 1 Data + Mausam + Trend Template | **In progress / scaffolded** | yfinance provider, SQLite/Postgres, FastAPI, Next.js UI |
+| 1 Data + Mohol + Trend Template | **In progress / scaffolded** | yfinance provider, SQLite/Postgres, FastAPI, Next.js UI |
 | 2 VCP + sizing + Watchlist | Not started | Stubs on `/watchlist`, `/setups` |
 | 3 Paper trading | Not started | Stub on `/paper` |
 | 4 Fundamentals + backtests | Not started | |
