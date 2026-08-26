@@ -2,20 +2,82 @@ import { NextResponse } from "next/server";
 import { databaseUrlEnvFlags, isDatabaseUrlConfigured, prisma } from "@/lib/db";
 import { SystemEventLevel } from "@prisma/client";
 
+function workerBaseUrl(): string {
+  return (process.env.WORKER_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+}
+
+function workerHostLabel(url: string): string {
+  try {
+    return new URL(url).host;
+  } catch {
+    return "invalid";
+  }
+}
+
+function workerIsLocal(url: string): boolean {
+  try {
+    const host = new URL(url).hostname;
+    return host === "localhost" || host === "127.0.0.1";
+  } catch {
+    return true;
+  }
+}
+
+async function probeWorker(): Promise<{
+  ok: boolean;
+  host: string;
+  isLocalhost: boolean;
+  error?: string;
+  hint?: string;
+}> {
+  const url = workerBaseUrl();
+  const host = workerHostLabel(url);
+  const isLocalhost = workerIsLocal(url);
+  try {
+    const res = await fetch(`${url}/health`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) {
+      return {
+        ok: false,
+        host,
+        isLocalhost,
+        error: `HTTP ${res.status}`,
+        hint: "Worker is up but /health failed. Check the Python process logs.",
+      };
+    }
+    return { ok: true, host, isLocalhost };
+  } catch (err) {
+    return {
+      ok: false,
+      host,
+      isLocalhost,
+      error: err instanceof Error ? err.message : "unreachable",
+      hint: isLocalhost
+        ? "Vercel cannot reach localhost:8000. Run start-leadcap.bat on your PC for local data, or host the worker (Railway/Render) and set WORKER_API_URL on Vercel to that public URL."
+        : "WORKER_API_URL is set but Vercel cannot reach it. Confirm the worker is running and CORS_ORIGINS includes your Vercel domain.",
+    };
+  }
+}
+
 /**
  * Public-ish health probe for start scripts and monitoring.
  * Does not leak secrets — only connectivity + counts.
  */
 export async function GET() {
   const started = Date.now();
+  const worker = await probeWorker();
+
   if (!isDatabaseUrlConfigured()) {
     return NextResponse.json(
       {
         ok: false,
         db: "not_configured",
+        worker,
         latencyMs: Date.now() - started,
         error: "DATABASE_URL is empty on this host. apps/web/.env is local-only and never reaches Vercel.",
-        hint: "Vercel → Project → Settings → Environment Variables → add DATABASE_URL (Neon connection string with sslmode=require). Tick Production + Preview. Redeploy. Then from your PC: set that same URL in apps/web/.env and run npm run db:deploy -w @sepa/web && npm run db:seed -w @sepa/web",
+        hint: "Vercel → Project → Settings → Environment Variables → add DATABASE_URL (Neon connection string with sslmode=require). Tick Production + Preview. Redeploy. Then from your PC double-click setup-neon.bat.",
         envPresent: databaseUrlEnvFlags(),
       },
       { status: 503 },
@@ -41,6 +103,7 @@ export async function GET() {
     return NextResponse.json({
       ok: true,
       db: "postgresql",
+      worker,
       latencyMs: Date.now() - started,
       authDisabled: process.env.AUTH_DISABLED === "1",
       authSecretSet: Boolean(process.env.AUTH_SECRET && process.env.AUTH_SECRET.length >= 32),
@@ -58,6 +121,7 @@ export async function GET() {
       {
         ok: false,
         db: "unreachable",
+        worker,
         latencyMs: Date.now() - started,
         error: err instanceof Error ? err.message : "Database error",
         hint:

@@ -28,11 +28,16 @@ export const metadata = {
   description: `${BRAND.tagline}. Free NSE market outlook, Nifty trend, gold/silver, bulls & bears. Unlock setups for ₹${PLAN.amountInr}/month.`,
 };
 
-async function loadHealth(): Promise<MarketHealthResponse | null> {
+async function loadHealth(): Promise<{
+  health: MarketHealthResponse | null;
+  workerDown: boolean;
+}> {
   try {
-    return await workerFetch<MarketHealthResponse>("/market-health/latest");
-  } catch {
-    return null;
+    const health = await workerFetch<MarketHealthResponse>("/market-health/latest");
+    return { health, workerDown: false };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "";
+    return { health: null, workerDown: !msg.startsWith("404") };
   }
 }
 
@@ -81,7 +86,7 @@ function stageBadge(stage: number): string {
 
 export default async function OutlookPage() {
   const { subscribed } = await getCurrentAccess();
-  const [health, leaders] = await Promise.all([loadHealth(), loadLeaders()]);
+  const [{ health, workerDown }, leaders] = await Promise.all([loadHealth(), loadLeaders()]);
   void trackFunnelEvent({ event: "outlook_view", path: OUTLOOK.href });
 
   let teasers = buildLiveTeasers([]);
@@ -101,9 +106,13 @@ export default async function OutlookPage() {
       <div className="space-y-6">
         <PulseMarketingHero subscribed={subscribed} />
         <div className="panel p-8 text-center">
-          <h1 className="font-display text-2xl">{OUTLOOK.name} is warming up</h1>
+          <h1 className="font-display text-2xl">
+            {workerDown ? "Market data is not connected" : `${OUTLOOK.name} is warming up`}
+          </h1>
           <p className="mx-auto mt-2 max-w-lg text-sm text-slate-body">
-            Free market outlook will appear here once data is loaded.
+            {workerDown
+              ? "The website is live, but the market worker is not reachable from this host — so Nifty, sectors, and bulls/bears cannot load."
+              : "Free market outlook will appear here once data is loaded."}
             {subscribed
               ? " Open Today or Setups from the nav."
               : " Meanwhile, peek at what Pro setups look like."}
