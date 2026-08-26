@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: rupeerisk-worker
+    runtime: docker
+    dockerfilePath: ./apps/worker/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://lead-cap-web.vercel.app,http://localhost:3000
+      - key: DATA_PROVIDER
+        value: yfinance
+      - key: UNIVERSE
+        value: NIFTY500
+      - key: LOG_LEVEL
+        value: INFO

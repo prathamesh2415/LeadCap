@@ -27,7 +27,7 @@ def _engine_kwargs(url: str) -> dict:
     return {"pool_pre_ping": True}
 
 
-engine = create_engine(settings.database_url, **_engine_kwargs(settings.database_url))
+engine = create_engine(settings.sa_database_url, **_engine_kwargs(settings.sa_database_url))
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
