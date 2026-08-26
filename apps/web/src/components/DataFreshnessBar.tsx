@@ -33,7 +33,7 @@ export function DataFreshnessBar() {
 
   useEffect(() => {
     load();
-    fetch("/api/auth/me")
+    fetch("/api/auth/me", { credentials: "include" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => setSubscribed(Boolean(d?.subscribed)))
       .catch(() => setSubscribed(false));
