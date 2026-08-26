@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background: #f6f7f9;
+  color: #1c2430;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #eef1f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5ced9;
+  border-radius: 4px;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-slate-line bg-canvas-card shadow-card;
+  }
+
+  .panel-head {
+    @apply flex items-center justify-between gap-3 border-b border-slate-line px-4 py-3;
+  }
+
+  .panel-title {
+    @apply text-xs font-medium text-slate-soft;
+  }
+
+  .kpi {
+    @apply panel flex flex-col gap-1 p-4;
+  }
+
+  .kpi-label {
+    @apply text-xs font-medium text-slate-soft;
+  }
+
+  .kpi-value {
+    @apply text-2xl font-semibold tracking-tight text-slate-ink tabular-nums;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-3.5 py-2 text-sm font-medium text-white transition hover:bg-brand-deep disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-line bg-white px-3 py-1.5 text-sm text-slate-body transition hover:bg-canvas-muted;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-slate-line bg-white px-3 py-2.5 text-sm text-slate-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .data-table thead th {
+    @apply sticky top-0 z-10 border-b border-slate-line bg-canvas-muted px-3 py-2.5 text-xs font-medium text-slate-soft;
+  }
+
+  .data-table tbody tr {
+    @apply border-b border-slate-faint transition hover:bg-canvas-muted/80;
+  }
+
+  .data-table tbody td {
+    @apply px-3 py-2.5 align-middle;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.explainer-trigger {
+  display: inline;
+  margin: 0 0.15rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0f6e56;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.explainer-pop {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(100% + 6px);
+  width: min(18rem, 80vw);
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #dde3eb;
+  border-radius: 0.75rem;
+  background: #fff;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  font-weight: 400;
+  text-align: left;
+}
+

@@ -1,0 +1,61 @@
+{
+  "trendTemplate": {
+    "minRsRating": 70,
+    "idealRsRating": 80,
+    "minPctAbove52wLow": 25,
+    "maxPctBelow52wHigh": 25,
+    "sma200MinUpDays": 22,
+    "idealSma200UpDays": 100
+  },
+  "marketHealth": {
+    "distributionLookbackSessions": 25,
+    "distributionWarnCount": 4,
+    "distributionDangerCount": 6,
+    "followThroughMinPct": 1.5,
+    "followThroughIdealPct": 2.0,
+    "followThroughMinRallyDay": 4,
+    "breadthStrongPct": 55,
+    "breadthWeakPct": 40
+  },
+  "vcp": {
+    "minContractions": 2,
+    "finalContractionMaxPct": 10,
+    "volumeDryUpVsAvg": 0.7,
+    "chaseMaxPctPastPivot": 5,
+    "lookbackBars": 90,
+    "swingWindow": 4
+  },
+  "risk": {
+    "defaultAccountInr": 1000000,
+    "maxRiskPctPerTrade": 1.0,
+    "maxPositionWeightPct": 20,
+    "maxPortfolioHeatPct": 6,
+    "defaultStopPct": 8,
+    "tightStopPct": 6,
+    "wideStopPct": 10,
+    "rewardRiskTargets": [2, 3],
+    "breakevenAfterPct": 10
+  },
+  "paperTrading": {
+    "entryMinRs": 80,
+    "entryMinVolumeVsAvg": 1.5,
+    "allowedMarketStates": [
+      "CONFIRMED_UPTREND",
+      "UPTREND_UNDER_PRESSURE"
+    ],
+    "blockNewEntriesIn": ["CORRECTION", "RALLY_ATTEMPT"]
+  },
+  "aaaSetup": {
+    "minTrendScore": 8,
+    "minRsRating": 80,
+    "maxPctBelow52wHigh": 12,
+    "defaultFnoStopPct": 6,
+    "futuresMarginProxyPct": 18
+  },
+  "focusSegments": {
+    "defaultCaps": ["MID", "SMALL"],
+    "description": "Focus on Nifty Midcap 150 + Smallcap 250 — where trend breakouts often lead in India.",
+    "heatmapMinNames": 3
+  },
+  "universes": ["NIFTY50", "NIFTY200", "NIFTY500", "NIFTYMIDCAP150", "NIFTYSMALLCAP250"]
+}

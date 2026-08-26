@@ -1,0 +1,16 @@
+{
+  "name": "minervini-sepa-dashboard",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w @sepa/web",
+    "build:web": "npm run build -w @sepa/web",
+    "db:ready": "npm run db:ready -w @sepa/web",
+    "db:deploy": "npm run db:deploy -w @sepa/web",
+    "db:seed": "npm run db:seed -w @sepa/web",
+    "db:studio": "npm run db:studio -w @sepa/web"
+  }
+}

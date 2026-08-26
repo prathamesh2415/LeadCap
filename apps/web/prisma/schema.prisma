@@ -1,0 +1,322 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// PostgreSQL — users, payments, subscriptions, audit, paper trading, ops logs.
+// Set DATABASE_URL in apps/web/.env (see setup-postgres.bat).
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SubscriptionStatus {
+  NONE
+  ACTIVE
+  EXPIRED
+  CANCELLED
+  PAST_DUE
+}
+
+enum PaymentStatus {
+  CREATED
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum PaperTradeStatus {
+  OPEN
+  CLOSED
+}
+
+enum TradeGrade {
+  A
+  B
+  C
+}
+
+enum SystemEventLevel {
+  INFO
+  WARN
+  ERROR
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  name         String?
+  role         String   @default("USER") // USER | ADMIN
+  isActive     Boolean  @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  subscription  Subscription?
+  payments      Payment[]
+  ipBindings    IpBinding[]
+  auditLogs     AuditLog[]
+  paperAccount       PaperAccount?
+  loginAttempts      LoginAttempt[]
+  systemEvents       SystemEvent[]
+  settings           UserSettings?
+  watchlistItems     WatchlistItem[]
+  passwordResetTokens PasswordResetToken[]
+  invoices           Invoice[]
+  funnelEvents       FunnelEvent[]
+
+  @@index([email])
+  @@index([username])
+  @@index([role, createdAt])
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String             @unique
+  user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status                 SubscriptionStatus @default(NONE)
+  planCode               String             @default("LEADCAP_99_MONTHLY")
+  planName               String             @default("LeadCap Pro — ₹99/month")
+  amountInr              Int                @default(99)
+  currentPeriodStart     DateTime?
+  currentPeriodEnd       DateTime?
+  razorpayCustomerId     String?
+  razorpaySubscriptionId String?
+  lastPaymentId          String?
+  cancelAtPeriodEnd      Boolean            @default(false)
+  cancelledAt            DateTime?
+  expiryReminderSentAt   DateTime?
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  @@index([status, currentPeriodEnd])
+  @@index([cancelAtPeriodEnd, currentPeriodEnd])
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amountInr         Int
+  currency          String        @default("INR")
+  status            PaymentStatus @default(CREATED)
+  planCode          String        @default("LEADCAP_99_MONTHLY")
+  razorpayOrderId   String?       @unique
+  razorpayPaymentId String?       @unique
+  razorpaySignature String?
+  failureReason     String?
+  rawPayload        Json?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([razorpayOrderId])
+}
+
+/// Max 3 distinct IP hashes per user (anti account-sharing).
+model IpBinding {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// HMAC-SHA256 of client IP (not reversible without server secret)
+  ipHash      String
+  /// Masked hint for support UI e.g. 103.*.*.42
+  ipHint      String?
+  userAgent   String?
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  @@unique([userId, ipHash])
+  @@index([userId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  meta      Json?
+  ipHint    String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+}
+
+/// Every login try (success or fail) — for security / support tracing.
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  login     String
+  success   Boolean
+  reason    String?
+  ipHint    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([login, createdAt])
+  @@index([userId, createdAt])
+  @@index([success, createdAt])
+}
+
+/// Ops / backend events so issues can be diagnosed without guessing.
+model SystemEvent {
+  id        String           @id @default(cuid())
+  level     SystemEventLevel @default(INFO)
+  source    String
+  message   String
+  meta      Json?
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  requestId String?
+  createdAt DateTime         @default(now())
+
+  @@index([level, createdAt])
+  @@index([source, createdAt])
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+model PaperAccount {
+  id               String       @id @default(cuid())
+  userId           String       @unique
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  startingCapital  Float        @default(1000000)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  trades           PaperTrade[]
+}
+
+model PaperTrade {
+  id          String           @id @default(cuid())
+  accountId   String
+  account     PaperAccount     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  symbol      String
+  name        String?
+  qty         Int
+  entry       Float
+  stop        Float
+  target      Float
+  openedAt    DateTime         @default(now())
+  closedAt    DateTime?
+  exit        Float?
+  pnl         Float?
+  entryReason String
+  exitReason  String?
+  grade       TradeGrade?
+  marketState String           @default("UNKNOWN")
+  status      PaperTradeStatus @default(OPEN)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([accountId, status])
+  @@index([symbol, openedAt])
+  @@index([openedAt])
+}
+
+/// Per-user risk / sizing (not shared worker settings).
+model UserSettings {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountSizeInr       Float    @default(1000000)
+  maxRiskPctPerTrade   Float    @default(1)
+  maxPositionWeightPct Float    @default(20)
+  maxPortfolioHeatPct  Float    @default(6)
+  universe             String   @default("ALL")
+  defaultStopPct       Float    @default(8)
+  riskPreset           String   @default("balanced")
+  /// Auto paper engine — opens/closes practice trades from SEPA rules (no real money).
+  autoPaperEnabled     Boolean  @default(false)
+  autoPaperMaxOpen     Int      @default(3)
+  autoPaperMinScore    Int      @default(7)
+  autoPaperMinRs       Float    @default(70)
+  autoPaperLastRunAt   DateTime?
+  autoPaperLastSummary String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model WatchlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  symbol    String
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, symbol])
+  @@index([userId, createdAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([expiresAt])
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  paymentId     String?
+  invoiceNumber String   @unique
+  amountInr     Int
+  currency      String   @default("INR")
+  planCode      String
+  periodStart   DateTime?
+  periodEnd     DateTime?
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+/// Outbox — logs what we would email; wires to SMTP later.
+model EmailOutbox {
+  id        String      @id @default(cuid())
+  toEmail   String
+  subject   String
+  bodyText  String
+  template  String
+  status    EmailStatus @default(PENDING)
+  meta      Json?
+  error     String?
+  createdAt DateTime    @default(now())
+  sentAt    DateTime?
+
+  @@index([status, createdAt])
+  @@index([template, createdAt])
+}
+
+model FunnelEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  event     String
+  path      String?
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([event, createdAt])
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}

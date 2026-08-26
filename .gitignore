@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+data/cache/
+*.log
+.DS_Store
+*.db
+*.db.bak
+.vercel

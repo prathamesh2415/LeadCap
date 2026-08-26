@@ -1,0 +1,6 @@
+apps/worker/.venv
+apps/worker/sepa.db
+apps/worker/sepa.db.bak
+**/.venv
+**/*.db
+**/.next
