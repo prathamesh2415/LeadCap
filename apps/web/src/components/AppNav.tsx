@@ -9,11 +9,11 @@ import { BrandMark } from "@/components/BrandMark";
 
 /** Free for everyone (incl. non-subscribers) */
 const freeLinks = [
-  { href: "/pulse", label: "Pulse" },
+  { href: "/mausam", label: "Mausam" },
   { href: "/setups", label: "Setups" },
 ];
 
-/** LeadCap Pro only */
+/** RupeeRisk Pro only */
 const proPrimary = [
   { href: "/today", label: "Today" },
   { href: "/screener", label: "Ideas" },
@@ -62,7 +62,7 @@ export function AppNav() {
   }, [pathname]);
 
   useEffect(() => {
-    fetch("/api/auth/me")
+    fetch("/api/auth/me", { credentials: "include" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         setSubscribed(Boolean(d?.subscribed));
@@ -84,12 +84,12 @@ export function AppNav() {
 
   const mobilePrimary = isPro
     ? [
-        { href: "/pulse", label: "Pulse" },
+        { href: "/mausam", label: "Mausam" },
         { href: "/today", label: "Today" },
         { href: "/screener", label: "Ideas" },
       ]
     : [
-        { href: "/pulse", label: "Pulse" },
+        { href: "/mausam", label: "Mausam" },
         { href: "/setups", label: "Setups" },
         { href: "/signup", label: "₹99" },
       ];
@@ -99,7 +99,7 @@ export function AppNav() {
       <header className="sticky top-0 z-30 border-b border-slate-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <BrandMark href={isPro ? "/today" : "/pulse"} size="sm" />
+            <BrandMark href={isPro ? "/today" : "/mausam"} size="sm" />
             {label && (
               <span
                 className={clsx(
@@ -112,7 +112,7 @@ export function AppNav() {
             )}
             {showPaywallCta && (
               <span className="rounded-full bg-canvas-muted px-2.5 py-1 text-xs text-slate-soft">
-                Free Pulse
+                Free Mausam
               </span>
             )}
           </div>

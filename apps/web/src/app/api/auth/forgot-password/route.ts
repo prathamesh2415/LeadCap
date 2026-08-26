@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       await queueEmail({
         toEmail: user.email,
         template: "password_reset",
-        subject: "Reset your LeadCap password",
+        subject: "Reset your RupeeRisk password",
         bodyText: [
           `Hi ${user.username},`,
           "",

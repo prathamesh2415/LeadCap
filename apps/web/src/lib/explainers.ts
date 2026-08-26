@@ -12,7 +12,7 @@ export type ExplainerId =
 export const EXPLAINERS: Record<ExplainerId, { title: string; body: string }> = {
   stage2: {
     title: "What is Stage 2?",
-    body: "Stage 2 means the index or stock is in an uptrend: price is above rising 50- and 200-day averages. LeadCap prefers Stage 2 setups, not declines (Stage 4).",
+    body: "Stage 2 means the index or stock is in an uptrend: price is above rising 50- and 200-day averages. RupeeRisk prefers Stage 2 setups, not declines (Stage 4).",
   },
   distribution: {
     title: "What is a distribution day?",
@@ -32,7 +32,7 @@ export const EXPLAINERS: Record<ExplainerId, { title: string; body: string }> = 
   },
   trendTemplate: {
     title: "What is the Trend Template?",
-    body: "Eight price-and-moving-average rules LeadCap uses to spot leaders. A stock that fails them is usually not a leader, no matter how exciting the story sounds.",
+    body: "Eight price-and-moving-average rules RupeeRisk uses to spot leaders. A stock that fails them is usually not a leader, no matter how exciting the story sounds.",
   },
   followThrough: {
     title: "What is a follow-through day?",

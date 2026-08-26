@@ -3,13 +3,14 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { hashPassword } from "@/lib/saas/password";
 import {
+  applySessionCookie,
   clientIpFromHeaders,
   maskIp,
-  setSessionCookie,
   signSession,
 } from "@/lib/saas/session";
 import { enforceIpLimit } from "@/lib/saas/ip-gate";
 import { writeAudit, captureBackendError, writeSystemEvent } from "@/lib/saas/audit";
+import { PLAN } from "@/lib/saas/constants";
 import { SystemEventLevel } from "@prisma/client";
 import {
   RATE_LIMITS,
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
         subscription: {
           create: {
             status: "NONE",
-            planCode: "LEADCAP_99_MONTHLY",
+            planCode: PLAN.code,
             amountInr: 99,
           },
         },
@@ -105,14 +106,13 @@ export async function POST(req: Request) {
       subscribed: false,
       subExp: null,
     });
-    await setSessionCookie(token);
-
-    return NextResponse.json({
+    const res = NextResponse.json({
       ok: true,
       user: { id: user.id, email: user.email, username: user.username },
       subscribed: false,
       next: "/subscribe",
     });
+    return applySessionCookie(res, token);
   } catch (err) {
     await captureBackendError("auth.signup", err);
     return NextResponse.json({ error: "Signup failed" }, { status: 500 });

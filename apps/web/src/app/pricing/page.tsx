@@ -3,14 +3,14 @@ import Link from "next/link";
 
 export const metadata = {
   title: `Pricing · ${BRAND.name}`,
-  description: `Free Market Pulse. ${BRAND.name} Pro ₹${PLAN.amountInr}/month — live buy zone, stop, rupee risk.`,
+  description: `Free Mausam. ${BRAND.name} Pro ₹${PLAN.amountInr}/month — live buy zone, stop, rupee risk.`,
 };
 
 export default function PricingPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <Link href="/pulse" className="text-sm text-brand underline">
-        ← Back to Pulse
+      <Link href="/mausam" className="text-sm text-brand underline">
+        ← Back to Mausam
       </Link>
       <h1 className="mt-4 font-display text-4xl text-slate-ink">Simple pricing</h1>
       <p className="mt-2 max-w-xl text-slate-soft">
@@ -23,13 +23,13 @@ export default function PricingPage() {
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-soft">Free</p>
           <p className="mt-2 font-display text-3xl">₹0</p>
           <ul className="mt-4 space-y-2 text-sm text-slate-body">
-            <li>✓ Market Pulse (Buy / Wait / Cash climate)</li>
+            <li>✓ Mausam (Buy / Wait / Cash climate)</li>
             <li>✓ Nifty 50 trend chart + how we decide Stage</li>
             <li>✓ Sector hitmap</li>
             <li>✓ Blurred preview of Pro setups</li>
           </ul>
-          <Link href="/pulse" className="btn-ghost mt-6 inline-flex">
-            Open free Pulse
+          <Link href="/mausam" className="btn-ghost mt-6 inline-flex">
+            Open free Mausam
           </Link>
         </article>
 
@@ -63,7 +63,7 @@ export default function PricingPage() {
         <Link href="/disclaimer" className="underline">
           SEBI / Risk Disclaimer
         </Link>
-        . LeadCap is a SaaS tool — <strong>not SEBI-registered</strong>. Not investment advice.
+        . RupeeRisk is a SaaS tool — <strong>not SEBI-registered</strong>. Not investment advice.
       </p>
     </div>
   );

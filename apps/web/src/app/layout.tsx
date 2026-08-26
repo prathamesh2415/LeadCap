@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { DM_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
-import { getCurrentAccess } from "@/lib/saas/auth-guard";
 
 const sans = DM_Sans({
   subsets: ["latin"],
@@ -17,12 +16,12 @@ const display = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "LeadCap — NSE stock market decision desk",
+  title: "RupeeRisk — risk hai toh ishq hai",
   description:
-    "Free Market Pulse, Nifty trend, sector hitmap. Pro unlocks setups, ideas, ATH — ₹99/month.",
+    "Free NSE Mausam: Nifty trend, sector heat. Pro unlocks setups, ideas, ATH — ₹99/month.",
   icons: {
-    icon: "/brand/leadcap-icon.png",
-    apple: "/brand/leadcap-icon.png",
+    icon: "/brand/rupeerisk-icon.png",
+    apple: "/brand/rupeerisk-icon.png",
   },
 };
 
@@ -32,8 +31,7 @@ export const viewport = {
   viewportFit: "cover" as const,
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  await getCurrentAccess();
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className={`${sans.variable} ${display.variable} font-sans antialiased`}>

@@ -94,11 +94,11 @@ export async function runSubscriptionMaintenance(): Promise<{
     await queueEmail({
       toEmail: sub.user.email,
       template: "expiry_reminder",
-      subject: `LeadCap Pro ends ${sub.currentPeriodEnd?.toLocaleDateString("en-IN") ?? "soon"}`,
+      subject: `RupeeRisk Pro ends ${sub.currentPeriodEnd?.toLocaleDateString("en-IN") ?? "soon"}`,
       bodyText: [
         `Hi ${sub.user.username},`,
         "",
-        `Your LeadCap Pro access ends on ${sub.currentPeriodEnd?.toISOString() ?? "soon"}.`,
+        `Your RupeeRisk Pro access ends on ${sub.currentPeriodEnd?.toISOString() ?? "soon"}.`,
         `Renew for ₹${PLAN.amountInr} to keep live buy zones, stops, and rupee risk.`,
         "",
         "Open: /subscribe",

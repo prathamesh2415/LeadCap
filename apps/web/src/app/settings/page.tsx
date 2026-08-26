@@ -117,7 +117,7 @@ export default function SettingsPage() {
             value={form.universe}
             onChange={(e) => setForm((f) => ({ ...f, universe: e.target.value }))}
           >
-            <option value="ALL">All NSE stocks (LeadCap)</option>
+            <option value="ALL">All NSE stocks (RupeeRisk)</option>
             <option value="NIFTY50">Nifty 50</option>
             <option value="NIFTY500">Nifty 500</option>
             <option value="MID_SMALL">Mid + Small</option>

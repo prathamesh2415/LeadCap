@@ -29,7 +29,7 @@ async function upsertUser(params: {
       name: params.name,
       role: params.role,
       subscription: {
-        create: { status: "NONE", planCode: "LEADCAP_99_MONTHLY", amountInr: 99 },
+        create: { status: "NONE", planCode: "RUPEERISK_99_MONTHLY", amountInr: 99 },
       },
     },
     update: {
@@ -54,7 +54,7 @@ async function main() {
     username: "admin",
     password: adminPassword,
     role: "ADMIN",
-    name: "LeadCap Admin",
+    name: "RupeeRisk Admin",
   });
 
   if (process.env.NODE_ENV !== "production") {
@@ -66,7 +66,7 @@ async function main() {
       create: {
         userId: admin.id,
         status: "ACTIVE",
-        planCode: "LEADCAP_99_MONTHLY",
+        planCode: "RUPEERISK_99_MONTHLY",
         amountInr: 99,
         currentPeriodStart: start,
         currentPeriodEnd: end,

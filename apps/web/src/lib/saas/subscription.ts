@@ -109,7 +109,7 @@ export async function activateSubscription(userId: string, paymentId: string) {
     await queueEmail({
       toEmail: user.email,
       template: "payment_receipt",
-      subject: `LeadCap Pro receipt · ${invoiceNumber}`,
+      subject: `RupeeRisk Pro receipt · ${invoiceNumber}`,
       bodyText: [
         `Hi ${user.username},`,
         "",
@@ -161,11 +161,11 @@ export async function expireStaleSubscriptions(): Promise<number> {
     await queueEmail({
       toEmail: sub.user.email,
       template: "subscription_expired",
-      subject: "LeadCap Pro expired — renew to keep setups",
+      subject: "RupeeRisk Pro expired — renew to keep setups",
       bodyText: [
         `Hi ${sub.user.username},`,
         "",
-        "Your LeadCap Pro period ended. Pulse stays free.",
+        "Your RupeeRisk Pro period ended. Mausam stays free.",
         "Renew to unlock live buy zones, stops, and rupee risk again: /subscribe",
       ].join("\n"),
       meta: { userId: sub.userId },

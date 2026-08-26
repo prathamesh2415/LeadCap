@@ -50,7 +50,7 @@ export default function WatchlistPage() {
       <div>
         <h1 className="font-display text-3xl">Watchlist</h1>
         <p className="mt-1 text-slate-soft">
-          Names you starred — synced to your LeadCap account (not just this browser).
+          Names you starred — synced to your RupeeRisk account (not just this browser).
         </p>
       </div>
 

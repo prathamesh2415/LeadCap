@@ -60,7 +60,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const receipt = `leadcap_${user.id.slice(-8)}_${Date.now()}`;
+    const receipt = `rr_${user.id.slice(-8)}_${Date.now()}`;
     const order = await createSubscriptionOrder(receipt);
 
     const payment = await prisma.payment.create({

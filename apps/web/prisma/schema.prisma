@@ -76,8 +76,8 @@ model Subscription {
   userId                 String             @unique
   user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   status                 SubscriptionStatus @default(NONE)
-  planCode               String             @default("LEADCAP_99_MONTHLY")
-  planName               String             @default("LeadCap Pro — ₹99/month")
+  planCode               String             @default("RUPEERISK_99_MONTHLY")
+  planName               String             @default("RupeeRisk Pro — ₹99/month")
   amountInr              Int                @default(99)
   currentPeriodStart     DateTime?
   currentPeriodEnd       DateTime?
@@ -101,7 +101,7 @@ model Payment {
   amountInr         Int
   currency          String        @default("INR")
   status            PaymentStatus @default(CREATED)
-  planCode          String        @default("LEADCAP_99_MONTHLY")
+  planCode          String        @default("RUPEERISK_99_MONTHLY")
   razorpayOrderId   String?       @unique
   razorpayPaymentId String?       @unique
   razorpaySignature String?

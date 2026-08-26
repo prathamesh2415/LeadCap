@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BRAND, PLAN } from "@/lib/saas/constants";
 
-/** Top-of-Pulse marketing strip */
+/** Top-of-Mausam marketing strip */
 export function PulseMarketingHero({ subscribed = false }: { subscribed?: boolean }) {
   return (
     <section className="relative overflow-hidden rounded-3xl border border-slate-line bg-white">
@@ -21,7 +21,7 @@ export function PulseMarketingHero({ subscribed = false }: { subscribed?: boolea
             </span>
           ) : (
             <span className="rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand">
-              Free · no payment needed
+              Free Mausam
             </span>
           )}
           <span className="rounded-full bg-canvas-muted px-2.5 py-1 text-[11px] font-medium text-slate-soft">
@@ -32,12 +32,15 @@ export function PulseMarketingHero({ subscribed = false }: { subscribed?: boolea
         <div className="max-w-2xl">
           <p className="font-display text-2xl leading-tight text-slate-ink sm:text-3xl md:text-[2.15rem]">
             Stop guessing the market.
-            <span className="text-brand"> Read the pulse.</span>
+            <span className="text-brand"> Read the mausam.</span>
+          </p>
+          <p className="mt-3 max-w-xl font-display text-xl text-brand sm:text-2xl">
+            {BRAND.tagline}
           </p>
           <p className="mt-3 max-w-xl text-base text-slate-body sm:text-lg">
             {subscribed
-              ? `${BRAND.shortTagline} Your Pro desk is unlocked — Pulse is the climate view; setups and ideas are in the nav.`
-              : `${BRAND.shortTagline} Free Market Pulse shows Nifty trend, breadth, and sector hitmap — then peeks at Pro setups with entry, stop, and rupee risk.`}
+              ? "Your Pro desk is unlocked — Mausam is the climate view; setups and ideas are in the nav."
+              : "Free Mausam shows Nifty trend, breadth, and sector heat — then peeks at Pro setups with entry, stop, and rupee risk."}
           </p>
         </div>
 

@@ -58,7 +58,7 @@ export function TodaysPlan({
         </p>
         <h1 className="font-display text-3xl text-slate-ink">Today&apos;s plan</h1>
         <p className="mt-1 max-w-xl text-slate-soft">
-          Stock market · LeadCap — market health → three ideas → one setup. Then you&apos;re
+          Stock market · RupeeRisk — market health → three ideas → one setup. Then you&apos;re
           done.
         </p>
       </div>
@@ -266,7 +266,7 @@ export function TodaysPlan({
 
       <p className="text-center text-sm text-slate-soft">
         Want the underlying math?{" "}
-        <Link href="/pulse" className="font-medium text-brand underline">
+        <Link href="/mausam" className="font-medium text-brand underline">
           Open market details
         </Link>
         {" · "}

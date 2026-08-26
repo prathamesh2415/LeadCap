@@ -1,6 +1,6 @@
-# LeadCap — NSE stock-market decision desk
+# RupeeRisk — NSE stock-market decision desk
 
-LeadCap is a SaaS trading-decision dashboard for the **Indian stock market (NSE)**: Market Pulse (free), Pro setups with entry/stop/rupee risk, Ideas screener, ATH leaders, and paper practice.
+RupeeRisk is a SaaS trading-decision dashboard for the **Indian stock market (NSE)**: Mausam (free), Pro setups with entry/stop/rupee risk, Ideas screener, ATH leaders, and paper practice.
 
 ## Goals
 

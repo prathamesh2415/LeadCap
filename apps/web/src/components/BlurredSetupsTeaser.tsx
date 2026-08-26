@@ -69,7 +69,7 @@ export function BlurredSetupsTeaser({
   const cards = teasers && teasers.length > 0 ? teasers.slice(0, 3) : FALLBACK;
 
   useEffect(() => {
-    track("setups_teaser_view", "/pulse");
+    track("setups_teaser_view", "/mausam");
   }, []);
 
   return (
@@ -137,7 +137,7 @@ export function BlurredSetupsTeaser({
               <Link
                 href="/signup"
                 className="btn-primary"
-                onClick={() => track("cta_try_pro", "/pulse")}
+                onClick={() => track("cta_try_pro", "/mausam")}
               >
                 Try 1 month · ₹{PLAN.amountInr}
               </Link>
@@ -175,7 +175,7 @@ export function ProFeatureTeasers() {
     <section className="space-y-3">
       <h2 className="font-display text-xl text-slate-ink">More inside Pro</h2>
       <p className="text-sm text-slate-soft">
-        Pulse is free. These unlock when you try LeadCap Pro for ₹{PLAN.amountInr}/month.
+        Mausam is free. These unlock when you try RupeeRisk Pro for ₹{PLAN.amountInr}/month.
       </p>
       <div className="grid gap-3 sm:grid-cols-3">
         {items.map((item) => (

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { databaseUrlEnvFlags, isDatabaseUrlConfigured, prisma } from "@/lib/db";
 import { SystemEventLevel } from "@prisma/client";
 
 /**
@@ -8,6 +8,19 @@ import { SystemEventLevel } from "@prisma/client";
  */
 export async function GET() {
   const started = Date.now();
+  if (!isDatabaseUrlConfigured()) {
+    return NextResponse.json(
+      {
+        ok: false,
+        db: "not_configured",
+        latencyMs: Date.now() - started,
+        error: "DATABASE_URL is empty on this host. apps/web/.env is local-only and never reaches Vercel.",
+        hint: "Vercel → Project → Settings → Environment Variables → add DATABASE_URL (Neon connection string with sslmode=require). Tick Production + Preview. Redeploy. Then from your PC: set that same URL in apps/web/.env and run npm run db:deploy -w @sepa/web && npm run db:seed -w @sepa/web",
+        envPresent: databaseUrlEnvFlags(),
+      },
+      { status: 503 },
+    );
+  }
   try {
     await prisma.$queryRaw`SELECT 1`;
     const [users, paymentsPaid, activeSubs, openTrades, recentErrors] = await Promise.all([
@@ -30,6 +43,7 @@ export async function GET() {
       db: "postgresql",
       latencyMs: Date.now() - started,
       authDisabled: process.env.AUTH_DISABLED === "1",
+      authSecretSet: Boolean(process.env.AUTH_SECRET && process.env.AUTH_SECRET.length >= 32),
       counts: {
         users,
         paymentsPaid,
@@ -46,7 +60,7 @@ export async function GET() {
         db: "unreachable",
         latencyMs: Date.now() - started,
         error: err instanceof Error ? err.message : "Database error",
-        hint: "Run setup-postgres.bat and check DATABASE_URL in apps/web/.env",
+        hint: "On Vercel: set DATABASE_URL to Neon (sslmode=require), AUTH_SECRET (32+ chars), AUTH_DISABLED=0. Then run db:deploy and db:seed against Neon.",
       },
       { status: 503 },
     );

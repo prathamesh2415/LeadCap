@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-title LeadCap — View PostgreSQL data
+title RupeeRisk — View PostgreSQL data
 
 cd /d "%~dp0"
 

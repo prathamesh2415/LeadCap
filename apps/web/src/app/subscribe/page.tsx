@@ -63,7 +63,7 @@ export default function SubscribePage() {
         key: data.keyId,
         amount: data.amount,
         currency: data.currency,
-        name: "LeadCap Pro",
+        name: "RupeeRisk Pro",
         description: PLAN.name,
         order_id: data.orderId,
         prefill: data.prefill,
@@ -114,13 +114,13 @@ export default function SubscribePage() {
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <Link href="/" className="inline-flex items-center gap-2 font-display text-2xl text-slate-ink">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/leadcap-icon.png" alt="" width={32} height={32} className="rounded-lg" />
-        LeadCap<span className="text-brand">.</span>
+        <img src="/brand/rupeerisk-icon.png" alt="" width={32} height={32} className="rounded-lg" />
+        RupeeRisk<span className="text-brand">.</span>
       </Link>
       <h1 className="mt-6 font-display text-3xl">Unlock live setups</h1>
       <p className="mt-2 text-slate-body">
         Hi {me.user?.username} — for ₹{PLAN.amountInr}/month you get live buy zones, stop-loss, and
-        rupee risk sized to your account. Pulse (Nifty trend + hitmap) stays free.
+        rupee risk sized to your account. Mausam (Nifty trend + hitmap) stays free.
       </p>
       <div className="panel mt-8 space-y-3 p-6">
         <p className="font-display text-4xl">₹{PLAN.amountInr}</p>

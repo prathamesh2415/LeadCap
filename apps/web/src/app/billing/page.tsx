@@ -71,7 +71,7 @@ export default function BillingPage() {
       <div>
         <h1 className="font-display text-3xl">Billing</h1>
         <p className="mt-1 text-slate-soft">
-          Renew, cancel, and invoices for LeadCap Pro (₹{PLAN.amountInr} / {PLAN.periodDays} days).
+          Renew, cancel, and invoices for RupeeRisk Pro (₹{PLAN.amountInr} / {PLAN.periodDays} days).
         </p>
       </div>
 

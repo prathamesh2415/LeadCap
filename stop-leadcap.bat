@@ -1,14 +1,14 @@
 @echo off
 setlocal EnableExtensions
-title LeadCap — Stop services
+title RupeeRisk — Stop services
 
 cd /d "%~dp0"
 
-echo Stopping LeadCap Node / Next / Uvicorn windows...
+echo Stopping RupeeRisk Node / Next / Uvicorn windows...
 
 REM Kill common LeadCap process titles / ports gently via window title
-taskkill /FI "WINDOWTITLE eq LeadCap Worker*" /T /F >nul 2>&1
-taskkill /FI "WINDOWTITLE eq LeadCap Web*" /T /F >nul 2>&1
+taskkill /FI "WINDOWTITLE eq RupeeRisk Worker*" /T /F >nul 2>&1
+taskkill /FI "WINDOWTITLE eq RupeeRisk Web*" /T /F >nul 2>&1
 
 REM Fallback: free ports 3000 and 8000
 for /f "tokens=5" %%P in ('netstat -ano ^| findstr ":3000" ^| findstr "LISTENING"') do (
@@ -21,7 +21,7 @@ for /f "tokens=5" %%P in ('netstat -ano ^| findstr ":8000" ^| findstr "LISTENING
 )
 
 echo.
-echo LeadCap web/worker stopped.
+echo RupeeRisk web/worker stopped.
 echo PostgreSQL service was left running ^(shared system DB^).
 pause
 endlocal

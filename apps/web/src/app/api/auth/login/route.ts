@@ -3,9 +3,9 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { verifyPassword } from "@/lib/saas/password";
 import {
+  applySessionCookie,
   clientIpFromHeaders,
   maskIp,
-  setSessionCookie,
   signSession,
   subscriptionClaims,
 } from "@/lib/saas/session";
@@ -47,6 +47,18 @@ export async function POST(req: Request) {
   }
 
   try {
+    if (!process.env.DATABASE_URL?.trim()) {
+      return NextResponse.json(
+        { error: "DATABASE_URL is not set on the server (Vercel env)." },
+        { status: 503 },
+      );
+    }
+    if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
+      return NextResponse.json(
+        { error: "AUTH_SECRET is missing or too short (need 32+ characters in Vercel env)." },
+        { status: 503 },
+      );
+    }
     const parsed = bodySchema.safeParse(await req.json());
     if (!parsed.success) {
       await writeLoginAttempt({
@@ -144,22 +156,34 @@ export async function POST(req: Request) {
       role: user.role,
       ...claims,
     });
-    await setSessionCookie(token);
 
-    return NextResponse.json({
+    const res = NextResponse.json({
       ok: true,
       user: { id: user.id, email: user.email, username: user.username },
       subscribed,
       next: subscribed ? "/today" : "/subscribe",
     });
+    return applySessionCookie(res, token);
   } catch (err) {
+    const dbDown =
+      err instanceof Error &&
+      /P1001|P1000|P1017|Can't reach|Authentication failed|Environment variable not found|DATABASE_URL/i.test(
+        err.message,
+      );
     await captureBackendError("auth.login", err);
     await writeSystemEvent({
       level: SystemEventLevel.ERROR,
       source: "auth.login",
       message: "Login route crashed",
       meta: { ipHint: maskIp(ip) },
-    });
-    return NextResponse.json({ error: "Login failed" }, { status: 500 });
+    }).catch(() => undefined);
+    return NextResponse.json(
+      {
+        error: dbDown
+          ? "Database is not connected on this host. Set DATABASE_URL (Neon) and AUTH_SECRET in Vercel, then run db:deploy and db:seed."
+          : "Login failed",
+      },
+      { status: 500 },
+    );
   }
 }

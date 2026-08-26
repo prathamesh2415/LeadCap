@@ -3,8 +3,8 @@ import { z } from "zod";
 import { PaymentStatus } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import {
+  applySessionCookie,
   readSession,
-  setSessionCookie,
   signSession,
   subscriptionClaims,
 } from "@/lib/saas/session";
@@ -99,14 +99,13 @@ export async function POST(req: Request) {
       role: session.role,
       ...claims,
     });
-    await setSessionCookie(token);
-
-    return NextResponse.json({
+    const res = NextResponse.json({
       ok: true,
       subscribed: true,
       until: sub.currentPeriodEnd,
       next: "/today",
     });
+    return applySessionCookie(res, token);
   } catch (err) {
     await captureBackendError("payments.verify", err, { userId: session.sub });
     return NextResponse.json({ error: "Payment verification failed" }, { status: 500 });

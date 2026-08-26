@@ -4,7 +4,7 @@ import { listIpBindings } from "@/lib/saas/ip-gate";
 import { PLAN } from "@/lib/saas/constants";
 
 export async function GET() {
-  const current = await getCurrentAccess();
+  const current = await getCurrentAccess({ persistCookie: true });
   if (!current.authenticated || !current.access || !current.session) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }

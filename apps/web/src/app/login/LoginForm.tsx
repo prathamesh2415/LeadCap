@@ -20,6 +20,7 @@ export default function LoginForm() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ login, password }),
       });
       const data = await res.json();
@@ -38,9 +39,10 @@ export default function LoginForm() {
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-10">
       <Link href="/" className="mb-8 inline-flex items-center gap-2 font-display text-2xl text-slate-ink">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/leadcap-icon.png" alt="" width={32} height={32} className="rounded-lg" />
-        LeadCap<span className="text-brand">.</span>
+        <img src="/brand/rupeerisk-icon.png" alt="" width={32} height={32} className="rounded-lg" />
+        RupeeRisk<span className="text-brand">.</span>
       </Link>
+      <p className="mb-6 font-display text-lg text-brand">risk hai toh ishq hai</p>
       <h1 className="font-display text-3xl">Log in</h1>
       <p className="mt-1 text-sm text-slate-soft">Username or email</p>
       <form onSubmit={onSubmit} className="mt-6 space-y-4">

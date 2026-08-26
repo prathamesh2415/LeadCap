@@ -1,4 +1,4 @@
-# LeadCap — run after PostgreSQL finishes installing
+# RupeeRisk — run after PostgreSQL finishes installing
 
 ## First-time DB
 
@@ -46,9 +46,9 @@ Expires overdue Pro + queues 3-day expiry reminder emails (EmailOutbox until SMT
 
 Rules: opens only in Confirmed uptrend / Uptrend under pressure; closes at stop or ~2R target. **Never real broker orders.**
 
-## Pulse commodities (Gold / Silver)
+## Mausam commodities (Gold / Silver)
 
-Worker lazy-loads GOLD/SILVER on first Pulse visit (`GET /commodities/climate`), or force:
+Worker lazy-loads GOLD/SILVER on first Mausam visit (`GET /commodities/climate`), or force:
 
 ```bat
 curl -X POST "http://localhost:8000/jobs/ingest-commodities?days=400"
@@ -64,31 +64,44 @@ Same database also has market tables copied from `sepa.db`: `stocks`, `price_bar
 
 ## Vercel (Next.js web only)
 
-The Python worker cannot run on Vercel. Pulse / screener still need a worker host (your PC, Railway, or Render) and `WORKER_API_URL` pointing at it.
+The Python worker cannot run on Vercel. Mausam / screener still need a worker host (your PC, Railway, or Render) and `WORKER_API_URL` pointing at it.
 
-1. Create a hosted Postgres (Neon is simplest): https://neon.tech — copy the connection string.
-2. This folder is not a git repo yet. Create one and push to GitHub, then import on https://vercel.com/new.
-3. In Vercel project settings set **Root Directory** to `apps/web` (Framework = Next.js).
-4. Set environment variables (Production + Preview):
+### Why login fails on Vercel (checklist)
 
-```
-DATABASE_URL=postgresql://...neon.tech/leadcap?sslmode=require
-AUTH_SECRET=<openssl rand -base64 48>
-AUTH_DISABLED=0
-WORKER_API_URL=https://your-worker-host.example
-APP_BASE_URL=https://your-app.vercel.app
-DEV_FAKE_PAYMENTS=0
-CRON_SECRET=<long random string>
-RAZORPAY_KEY_ID=
-RAZORPAY_KEY_SECRET=
-RAZORPAY_WEBHOOK_SECRET=
-```
+If `/api/ops/health` says `DATABASE_URL resolved to an empty string` / `db: "not_configured"`: the variable is missing or blank in **Vercel**, not on your PC. Local `apps/web/.env` is gitignored and is never uploaded.
 
-5. After first deploy, from your PC (with `DATABASE_URL` set to the Neon URL):
+1. Create a free [Neon](https://console.neon.tech) project → copy the connection string.
+2. Vercel → your project → **Settings → Environment Variables**:
+   - `DATABASE_URL` = Neon URL (`?sslmode=require`). If port **6543** (pooler), add `&pgbouncer=true`
+   - `AUTH_SECRET` = 32+ random characters
+   - `AUTH_DISABLED` = `0`
+   - Tick **Production** and **Preview**, then **Save**
+3. **Redeploy** (Deployments → ⋮ → Redeploy). Env changes do not apply to an already-running deploy.
+
+Then:
+
+1. **DATABASE_URL** must be that **Neon** URL, not `localhost`.
+2. **AUTH_SECRET** — at least 32 characters (`openssl rand -base64 48`). Redeploy after adding it.
+3. **AUTH_DISABLED=0**
+4. **Users exist** on that Neon DB. From your PC, with Neon `DATABASE_URL` in `apps/web/.env`:
 
 ```bat
 npm run db:deploy -w @sepa/web
 npm run db:seed -w @sepa/web
 ```
 
-Do **not** run the default seed against production unless you immediately change the admin password. Default local login is `admin` / `LeadCapAdmin!99`.
+Then log in with `admin` / `LeadCapAdmin!99` (change after first login).
+
+5. Open `https://YOUR-APP.vercel.app/api/ops/health` — `ok: true`, `authSecretSet: true`, `counts.users` > 0. If `db: unreachable`, env/DB is wrong.
+
+6. Root Directory in Vercel = `apps/web`.
+
+```
+DATABASE_URL=postgresql://USER:PASS@ep-....neon.tech/neondb?sslmode=require
+AUTH_SECRET=<openssl rand -base64 48>
+AUTH_DISABLED=0
+WORKER_API_URL=https://your-worker-host.example
+APP_BASE_URL=https://your-app.vercel.app
+DEV_FAKE_PAYMENTS=0
+CRON_SECRET=<long random string>
+```

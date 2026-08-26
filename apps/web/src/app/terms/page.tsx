@@ -61,13 +61,13 @@ export default function TermsPage() {
         <LegalP>
           {BRAND.name} is a <strong>hosted software tool</strong> that may display market data,
           charts, screeners, checklists, paper-trading journals, and educational content on trend and
-          risk concepts. LeadCap is <strong>not affiliated with, endorsed by, or partnered
+          risk concepts. RupeeRisk is <strong>not affiliated with, endorsed by, or partnered
           with</strong> any exchange or regulatory body.
         </LegalP>
         <LegalH3>2.1 What we provide</LegalH3>
         <LegalUl
           items={[
-            "Access to software features (e.g. Market Pulse, screeners, setups, paper practice) as described on the site",
+            "Access to software features (e.g. Mausam, screeners, setups, paper practice) as described on the site",
             "Account, subscription, and billing administration for the SaaS",
             "Educational / informational framing of technical concepts",
           ]}

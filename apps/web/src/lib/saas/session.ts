@@ -1,6 +1,7 @@
 import { createHmac, randomBytes } from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 import { AUTH_COOKIE, SESSION_TTL_SECONDS } from "./constants";
 
 export type SessionPayload = {
@@ -21,6 +22,23 @@ function secretKey(): Uint8Array {
     );
   }
   return new TextEncoder().encode(secret);
+}
+
+export function sessionCookieOptions(): {
+  httpOnly: boolean;
+  secure: boolean;
+  sameSite: "lax";
+  path: string;
+  maxAge: number;
+} {
+  return {
+    httpOnly: true,
+    // Vercel is always HTTPS; also required for Chrome to store the cookie.
+    secure: process.env.NODE_ENV === "production" || process.env.VERCEL === "1",
+    sameSite: "lax",
+    path: "/",
+    maxAge: SESSION_TTL_SECONDS,
+  };
 }
 
 export async function signSession(payload: SessionPayload): Promise<string> {
@@ -62,13 +80,13 @@ export async function verifySessionToken(token: string): Promise<SessionPayload 
 
 export async function setSessionCookie(token: string): Promise<void> {
   const jar = await cookies();
-  jar.set(AUTH_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
-  });
+  jar.set(AUTH_COOKIE, token, sessionCookieOptions());
+}
+
+/** Prefer this in Route Handlers — attaches Set-Cookie to the JSON response (Vercel-safe). */
+export function applySessionCookie(res: NextResponse, token: string): NextResponse {
+  res.cookies.set(AUTH_COOKIE, token, sessionCookieOptions());
+  return res;
 }
 
 export async function clearSessionCookie(): Promise<void> {

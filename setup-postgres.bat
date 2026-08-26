@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
-title LeadCap — Setup PostgreSQL
+title RupeeRisk — Setup PostgreSQL
 
 REM ============================================================
 REM  Run AFTER PostgreSQL install finishes.
@@ -144,7 +144,7 @@ call npm run db:seed -w @sepa/web
 
 echo.
 echo ============================================================
-echo  LeadCap database is READY
+echo  RupeeRisk database is READY
 echo.
 echo  Tables: User, Subscription, Payment, AuditLog,
 echo          LoginAttempt, SystemEvent, IpBinding,

@@ -1,11 +1,11 @@
 @echo off
 setlocal EnableExtensions
-title LeadCap — Start all services
+title RupeeRisk — Start all services
 
 cd /d "%~dp0"
 
 echo.
-echo === LeadCap starting ===
+echo === RupeeRisk starting ===
 echo.
 
 set "PG_BIN="
@@ -68,18 +68,18 @@ if defined PG_BIN (
 echo.
 echo Starting market worker on http://localhost:8000 ...
 if exist "apps\worker\.venv\Scripts\python.exe" (
-  start "LeadCap Worker" cmd /k "cd /d \"%~dp0apps\worker\" && .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000"
+  start "RupeeRisk Worker" cmd /k "cd /d \"%~dp0apps\worker\" && .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000"
 ) else (
   echo Creating worker venv...
   pushd "apps\worker"
   python -m venv .venv
   call .\.venv\Scripts\pip.exe install -r requirements.txt
   popd
-  start "LeadCap Worker" cmd /k "cd /d \"%~dp0apps\worker\" && .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000"
+  start "RupeeRisk Worker" cmd /k "cd /d \"%~dp0apps\worker\" && .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000"
 )
 
 echo Starting web on http://localhost:3000 ...
-start "LeadCap Web" cmd /k "cd /d \"%~dp0\" && npm run dev -w @sepa/web"
+start "RupeeRisk Web" cmd /k "cd /d \"%~dp0\" && npm run dev -w @sepa/web"
 
 echo.
 echo ============================================================
@@ -88,5 +88,5 @@ echo  Web     http://localhost:3000
 echo  Health  http://localhost:3000/api/ops/health
 echo ============================================================
 timeout /t 4 >nul
-start "" "http://localhost:3000/pulse"
+start "" "http://localhost:3000/mausam"
 endlocal

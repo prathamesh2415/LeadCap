@@ -18,27 +18,28 @@ export default function WelcomePage() {
         }}
       />
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-        <Link href="/pulse" className="inline-flex items-center gap-2.5">
+        <Link href="/mausam" className="inline-flex items-center gap-2.5">
           <Image src={BRAND.iconPath} alt={BRAND.name} width={36} height={36} className="rounded-lg" />
           <span className="font-display text-2xl text-slate-ink">
             {BRAND.name}
             <span className="text-brand">.</span>
           </span>
         </Link>
-        <Link href="/pulse" className="btn-primary">
-          Open free Pulse
+        <Link href="/mausam" className="btn-primary">
+          Open free Mausam
         </Link>
       </header>
       <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
         <h1 className="font-display text-4xl text-slate-ink">Stop guessing stock-market trades.</h1>
+        <p className="mt-3 font-display text-2xl text-brand">{BRAND.tagline}</p>
         <p className="mt-4 text-lg text-slate-body">
-          Start with free Market Pulse — Nifty trend explained with a chart, sector hitmap, then
+          Start with free Mausam — Nifty trend explained with a chart, sector hitmap, then
           blurred setups that show entry, stop, and rupee risk. Unlock Pro for ₹{PLAN.amountInr}
           /month.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/pulse" className="btn-primary">
-            Go to free Pulse
+          <Link href="/mausam" className="btn-primary">
+            Go to free Mausam
           </Link>
           <Link href="/signup" className="btn-ghost">
             Try Pro · ₹{PLAN.amountInr}

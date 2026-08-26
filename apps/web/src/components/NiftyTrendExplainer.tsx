@@ -21,7 +21,7 @@ const STAGE_HOW: Record<number, { title: string; meaning: string }> = {
   2: {
     title: "Stage 2 — Uptrend (buy zone)",
     meaning:
-      "Price is above rising 50-day and 200-day averages, and the 150-day sits in the right order. This is where LeadCap prefers new buys.",
+      "Price is above rising 50-day and 200-day averages, and the 150-day sits in the right order. This is where RupeeRisk prefers new buys.",
   },
   3: {
     title: "Stage 3 — Topping / stalling",
@@ -58,7 +58,7 @@ export function NiftyTrendExplainer({
       <div>
         <h2 className="font-display text-xl text-slate-ink">Why we say this trend</h2>
         <p className="mt-1 max-w-2xl text-sm text-slate-soft">
-          Nifty 50 is the market thermometer. LeadCap does not guess — we read price against the
+          Nifty 50 is the market thermometer. RupeeRisk does not guess — we read price against the
           50-day and 200-day averages (Stage analysis).
         </p>
       </div>

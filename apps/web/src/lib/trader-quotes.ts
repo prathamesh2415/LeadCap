@@ -1,5 +1,5 @@
 /**
- * LeadCap trading principles — short lines shown on Pulse (educational, no third-party branding).
+ * RupeeRisk trading principles — short lines shown on Mausam (educational, no third-party branding).
  */
 export type TraderQuote = {
   id: string;

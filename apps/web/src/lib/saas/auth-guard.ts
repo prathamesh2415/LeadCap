@@ -60,7 +60,9 @@ export type CurrentAccess = {
  * Postgres is the source of truth for Pro. If the login cookie is stale
  * (Pro activated after login), rewrite the cookie to match the database.
  */
-export async function getCurrentAccess(): Promise<CurrentAccess> {
+export async function getCurrentAccess(opts?: {
+  persistCookie?: boolean;
+}): Promise<CurrentAccess> {
   const empty: CurrentAccess = {
     authenticated: false,
     subscribed: false,
@@ -73,7 +75,10 @@ export async function getCurrentAccess(): Promise<CurrentAccess> {
   const access = await getUserAccess(session.sub);
   if (!access) return empty;
   const claims = subscriptionClaims(access.subscription);
-  if (session.subscribed !== claims.subscribed || session.subExp !== claims.subExp) {
+  if (
+    opts?.persistCookie &&
+    (session.subscribed !== claims.subscribed || session.subExp !== claims.subExp)
+  ) {
     const token = await signSession({
       sub: session.sub,
       email: access.user.email,
@@ -101,7 +106,7 @@ export async function requirePro(): Promise<
     return {
       ok: false,
       response: NextResponse.json(
-        { error: "LeadCap Pro subscription required", code: "SUBSCRIPTION_REQUIRED" },
+        { error: "RupeeRisk Pro subscription required", code: "SUBSCRIPTION_REQUIRED" },
         { status: 402 },
       ),
     };

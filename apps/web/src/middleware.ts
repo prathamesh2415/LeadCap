@@ -16,6 +16,7 @@ const PUBLIC_EXACT = new Set([
   "/reset-password",
   "/access-denied",
   "/pulse",
+  "/mausam",
   "/welcome",
   "/setups",
 ]);
@@ -42,6 +43,7 @@ const PUBLIC_PREFIXES = [
 
 const NON_SUB_ALLOWED_PREFIXES = [
   "/pulse",
+  "/mausam",
   "/setups",
   "/welcome",
   "/subscribe",
@@ -116,7 +118,7 @@ export async function middleware(req: NextRequest) {
   // rewrites the cookie from Postgres. Keep API paywall on the cookie for now.
   if (!session.subscribed && !isNonSubAllowed(pathname) && pathname.startsWith("/api/")) {
     return NextResponse.json(
-      { error: "LeadCap Pro subscription required", code: "SUBSCRIPTION_REQUIRED" },
+      { error: "RupeeRisk Pro subscription required", code: "SUBSCRIPTION_REQUIRED" },
       { status: 402 },
     );
   }
