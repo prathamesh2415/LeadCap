@@ -18,6 +18,7 @@ import { STAGE_PLAIN } from "@sepa/shared";
 import Link from "next/link";
 import { buildLiveTeasers } from "@/lib/teasers";
 import { DEFAULT_SETTINGS } from "@/lib/presets";
+import { getCurrentAccess } from "@/lib/saas/auth-guard";
 import { trackFunnelEvent } from "@/lib/saas/email";
 
 export const dynamic = "force-dynamic";
@@ -80,6 +81,7 @@ function stageBadge(stage: number): string {
 }
 
 export default async function MarketPulsePage() {
+  const { subscribed } = await getCurrentAccess();
   const [health, leaders] = await Promise.all([loadHealth(), loadLeaders()]);
   void trackFunnelEvent({ event: "pulse_view", path: "/pulse" });
 
@@ -98,18 +100,22 @@ export default async function MarketPulsePage() {
   if (!health) {
     return (
       <div className="space-y-6">
-        <PulseMarketingHero />
+        <PulseMarketingHero subscribed={subscribed} />
         <div className="panel p-8 text-center">
           <h1 className="font-display text-2xl">Market Pulse is warming up</h1>
           <p className="mx-auto mt-2 max-w-lg text-sm text-slate-body">
-            Free market health will appear here once data is loaded. Meanwhile, peek at what Pro
-            setups look like.
+            Free market health will appear here once data is loaded.
+            {subscribed ? " Open Today or Setups from the nav." : " Meanwhile, peek at what Pro setups look like."}
           </p>
         </div>
         <BullBearLeaders bulls={leaders.bulls} bears={leaders.bears} asOf={leaders.asOf} />
         <MarketNewsPanel />
-        <BlurredSetupsTeaser teasers={teasers} />
-        <ProFeatureTeasers />
+        {!subscribed && (
+          <>
+            <BlurredSetupsTeaser teasers={teasers} />
+            <ProFeatureTeasers />
+          </>
+        )}
       </div>
     );
   }
@@ -121,13 +127,14 @@ export default async function MarketPulsePage() {
 
   return (
     <div className="space-y-6">
-      <PulseMarketingHero />
+      <PulseMarketingHero subscribed={subscribed} />
 
       <div>
         <h1 className="font-display text-2xl text-slate-ink sm:text-3xl">Market Pulse</h1>
         <p className="mt-1 max-w-xl text-slate-soft">
-          Today&apos;s NSE climate — Nifty stage, breadth, commodities, bulls &amp; bears, news —
-          then a blurred peek at Pro setups for ₹{PLAN.amountInr}/month.
+          {subscribed
+            ? "Today’s NSE climate — Nifty stage, breadth, commodities, bulls & bears, and news."
+            : `Today's NSE climate — Nifty stage, breadth, commodities, bulls & bears, news — then a blurred peek at Pro setups for ₹${PLAN.amountInr}/month.`}
         </p>
       </div>
 
@@ -228,30 +235,34 @@ export default async function MarketPulsePage() {
 
       <MarketNewsPanel />
 
-      <div className="border-t border-slate-line pt-8">
-        <BlurredSetupsTeaser teasers={teasers} />
-      </div>
+      {!subscribed && (
+        <>
+          <div className="border-t border-slate-line pt-8">
+            <BlurredSetupsTeaser teasers={teasers} />
+          </div>
 
-      <ProFeatureTeasers />
+          <ProFeatureTeasers />
 
-      <section className="rounded-3xl bg-slate-ink px-6 py-10 text-center text-white">
-        <p className="font-display text-2xl">Try LeadCap Pro for one month</p>
-        <p className="mx-auto mt-2 max-w-md text-sm text-white/75">
-          ₹{PLAN.amountInr} — clear stock-market setups with entry, stop, and rupee risk. Cancel if
-          it isn&apos;t for you.
-        </p>
-        <Link
-          href="/signup"
-          className="mt-6 inline-flex rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white"
-        >
-          Start 1 month · ₹{PLAN.amountInr}
-        </Link>
-        <p className="mt-3 text-xs text-white/45">
-          <Link href="/welcome" className="underline underline-offset-2">
-            Why LeadCap?
-          </Link>
-        </p>
-      </section>
+          <section className="rounded-3xl bg-slate-ink px-6 py-10 text-center text-white">
+            <p className="font-display text-2xl">Try LeadCap Pro for one month</p>
+            <p className="mx-auto mt-2 max-w-md text-sm text-white/75">
+              ₹{PLAN.amountInr} — clear stock-market setups with entry, stop, and rupee risk. Cancel if
+              it isn&apos;t for you.
+            </p>
+            <Link
+              href="/signup"
+              className="mt-6 inline-flex rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white"
+            >
+              Start 1 month · ₹{PLAN.amountInr}
+            </Link>
+            <p className="mt-3 text-xs text-white/45">
+              <Link href="/welcome" className="underline underline-offset-2">
+                Why LeadCap?
+              </Link>
+            </p>
+          </section>
+        </>
+      )}
     </div>
   );
 }

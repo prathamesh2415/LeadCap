@@ -87,9 +87,15 @@ export default function BillingPage() {
           </p>
         )}
         <div className="flex flex-wrap gap-2 pt-2">
-          <Link href="/subscribe" className="btn-primary">
-            Renew · ₹{PLAN.amountInr}
-          </Link>
+          {data.subscribed ? (
+            <Link href="/today" className="btn-primary">
+              Open desk
+            </Link>
+          ) : (
+            <Link href="/subscribe" className="btn-primary">
+              Get Pro · ₹{PLAN.amountInr}
+            </Link>
+          )}
           {data.subscribed && !sub?.cancelAtPeriodEnd && (
             <button type="button" className="btn-ghost" disabled={busy} onClick={cancel}>
               Cancel at period end

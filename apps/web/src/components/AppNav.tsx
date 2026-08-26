@@ -47,7 +47,7 @@ export function AppNav() {
   const pathname = usePathname();
   const [marketState, setMarketState] = useState<string | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribed, setSubscribed] = useState<boolean | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -79,7 +79,10 @@ export function AppNav() {
       ? MARKET_STATE_LABEL[marketState as MarketState] ?? marketState
       : null;
 
-  const mobilePrimary = subscribed
+  const isPro = subscribed === true;
+  const showPaywallCta = subscribed === false;
+
+  const mobilePrimary = isPro
     ? [
         { href: "/pulse", label: "Pulse" },
         { href: "/today", label: "Today" },
@@ -96,7 +99,7 @@ export function AppNav() {
       <header className="sticky top-0 z-30 border-b border-slate-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <BrandMark href={subscribed ? "/today" : "/pulse"} size="sm" />
+            <BrandMark href={isPro ? "/today" : "/pulse"} size="sm" />
             {label && (
               <span
                 className={clsx(
@@ -107,7 +110,7 @@ export function AppNav() {
                 {label}
               </span>
             )}
-            {!subscribed && (
+            {showPaywallCta && (
               <span className="rounded-full bg-canvas-muted px-2.5 py-1 text-xs text-slate-soft">
                 Free Pulse
               </span>
@@ -129,7 +132,7 @@ export function AppNav() {
                 {l.label}
               </Link>
             ))}
-            {subscribed ? (
+            {isPro ? (
               <>
                 {proPrimary.map((l) => (
                   <Link
@@ -179,7 +182,7 @@ export function AppNav() {
                   )}
                 </div>
               </>
-            ) : (
+            ) : showPaywallCta ? (
               <>
                 <Link href="/subscribe" className="rounded-lg bg-brand px-3 py-2 text-sm text-white">
                   Unlock Pro
@@ -191,7 +194,7 @@ export function AppNav() {
                   Log in
                 </Link>
               </>
-            )}
+            ) : null}
           </nav>
         </div>
       </header>
@@ -201,7 +204,7 @@ export function AppNav() {
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         aria-label="Mobile"
       >
-        <div className={clsx("grid", subscribed ? "grid-cols-4" : "grid-cols-3")}>
+        <div className={clsx("grid", isPro ? "grid-cols-4" : "grid-cols-3")}>
           {mobilePrimary.map((l) => (
             <Link
               key={l.href}
@@ -214,7 +217,7 @@ export function AppNav() {
               {l.label}
             </Link>
           ))}
-          {subscribed && (
+          {isPro && (
             <button
               type="button"
               className={clsx(
@@ -231,7 +234,7 @@ export function AppNav() {
         </div>
       </nav>
 
-      {moreOpen && subscribed && (
+      {moreOpen && isPro && (
         <div className="fixed inset-0 z-50 md:hidden">
           <button
             type="button"

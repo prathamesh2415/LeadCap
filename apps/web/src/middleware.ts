@@ -112,17 +112,13 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/today", req.url));
   }
 
-  if (!session.subscribed && !isNonSubAllowed(pathname)) {
-    if (pathname.startsWith("/api/")) {
-      return NextResponse.json(
-        { error: "LeadCap Pro subscription required", code: "SUBSCRIPTION_REQUIRED" },
-        { status: 402 },
-      );
-    }
-    const url = req.nextUrl.clone();
-    url.pathname = "/subscribe";
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
+  // Pages: do not trust a stale JWT for Pro. HTML can load; /api/auth/me
+  // rewrites the cookie from Postgres. Keep API paywall on the cookie for now.
+  if (!session.subscribed && !isNonSubAllowed(pathname) && pathname.startsWith("/api/")) {
+    return NextResponse.json(
+      { error: "LeadCap Pro subscription required", code: "SUBSCRIPTION_REQUIRED" },
+      { status: 402 },
+    );
   }
 
   return NextResponse.next();

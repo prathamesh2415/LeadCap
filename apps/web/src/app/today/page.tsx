@@ -1,6 +1,7 @@
 import { TodaysPlan } from "@/components/TodaysPlan";
 import { workerFetch, type MarketHealthResponse, type ScreenerResponse } from "@/lib/api";
 import { loadTradingSettings } from "@/lib/load-settings";
+import { requireProPage } from "@/lib/saas/require-pro-page";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,7 @@ async function loadHealth(): Promise<MarketHealthResponse | null> {
 }
 
 export default async function TodaysPlanPage() {
+  await requireProPage("/today");
   const health = await loadHealth();
 
   if (!health) {

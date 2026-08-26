@@ -1,28 +1,15 @@
-import { cookies } from "next/headers";
 import { SetupCards } from "@/components/SetupCards";
 import { BlurredSetupsTeaser } from "@/components/BlurredSetupsTeaser";
 import { workerFetch, type MarketHealthResponse, type ScreenerResponse } from "@/lib/api";
-import { AUTH_COOKIE } from "@/lib/saas/constants";
-import { verifySessionToken } from "@/lib/saas/session";
 import { loadTradingSettings } from "@/lib/load-settings";
 import { buildLiveTeasers } from "@/lib/teasers";
+import { getCurrentAccess } from "@/lib/saas/auth-guard";
 
 export const dynamic = "force-dynamic";
 
-async function isSubscribed(): Promise<boolean> {
-  try {
-    const jar = await cookies();
-    const token = jar.get(AUTH_COOKIE)?.value;
-    if (!token) return false;
-    const session = await verifySessionToken(token);
-    return Boolean(session?.subscribed);
-  } catch {
-    return false;
-  }
-}
-
 export default async function SetupsPage() {
-  const subscribed = await isSubscribed();
+  const current = await getCurrentAccess();
+  const subscribed = current.subscribed;
   const settings = await loadTradingSettings();
 
   let rows: ScreenerResponse["rows"] = [];

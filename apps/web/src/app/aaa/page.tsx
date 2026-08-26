@@ -1,10 +1,12 @@
 import { AaaFnoDesk } from "@/components/AaaFnoDesk";
 import { workerFetch, type MarketHealthResponse, type ScreenerResponse } from "@/lib/api";
 import { loadTradingSettings } from "@/lib/load-settings";
+import { requireProPage } from "@/lib/saas/require-pro-page";
 
 export const dynamic = "force-dynamic";
 
 export default async function AaaPage() {
+  await requireProPage("/aaa");
   let rows: ScreenerResponse["rows"] = [];
   let marketState: string | null = null;
   const settings = await loadTradingSettings();

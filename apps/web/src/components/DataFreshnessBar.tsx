@@ -19,7 +19,7 @@ export function DataFreshnessBar() {
   const [fresh, setFresh] = useState<Freshness | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
-  const [subscribed, setSubscribed] = useState(false);
+  const [subscribed, setSubscribed] = useState<boolean | null>(null);
 
   async function load() {
     try {
@@ -81,11 +81,11 @@ export function DataFreshnessBar() {
         <button type="button" className="btn-primary" disabled={busy} onClick={refreshToday}>
           {busy ? "Refreshing…" : "Refresh today’s data"}
         </button>
-      ) : (
+      ) : subscribed === false ? (
         <Link href="/subscribe" className="btn-primary">
           Unlock Pro to refresh
         </Link>
-      )}
+      ) : null}
     </div>
   );
 }
