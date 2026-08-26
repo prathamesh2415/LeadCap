@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { databaseUrlEnvFlags, isDatabaseUrlConfigured, prisma } from "@/lib/db";
+import { databaseUrlEnvFlags, isDatabaseUrlConfigured, prisma, withDbRetry } from "@/lib/db";
 import { SystemEventLevel } from "@prisma/client";
 
 function workerBaseUrl(): string {
@@ -84,21 +84,23 @@ export async function GET() {
     );
   }
   try {
-    await prisma.$queryRaw`SELECT 1`;
-    const [users, paymentsPaid, activeSubs, openTrades, recentErrors] = await Promise.all([
-      prisma.user.count(),
-      prisma.payment.count({ where: { status: "PAID" } }),
-      prisma.subscription.count({
-        where: { status: "ACTIVE", currentPeriodEnd: { gt: new Date() } },
-      }),
-      prisma.paperTrade.count({ where: { status: "OPEN" } }),
-      prisma.systemEvent.count({
-        where: {
-          level: SystemEventLevel.ERROR,
-          createdAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) },
-        },
-      }),
-    ]);
+    await withDbRetry(() => prisma.$queryRaw`SELECT 1`);
+    const [users, paymentsPaid, activeSubs, openTrades, recentErrors] = await withDbRetry(() =>
+      Promise.all([
+        prisma.user.count(),
+        prisma.payment.count({ where: { status: "PAID" } }),
+        prisma.subscription.count({
+          where: { status: "ACTIVE", currentPeriodEnd: { gt: new Date() } },
+        }),
+        prisma.paperTrade.count({ where: { status: "OPEN" } }),
+        prisma.systemEvent.count({
+          where: {
+            level: SystemEventLevel.ERROR,
+            createdAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) },
+          },
+        }),
+      ]),
+    );
 
     return NextResponse.json({
       ok: true,
@@ -127,7 +129,7 @@ export async function GET() {
         hint:
           /does not exist|P2021/i.test(err instanceof Error ? err.message : "")
             ? "Neon is empty. On your PC double-click setup-neon.bat and paste the Neon connection string (real password). That creates tables + admin. Then refresh this URL — no Vercel redeploy needed."
-            : "On Vercel: set DATABASE_URL to Neon (sslmode=require), AUTH_SECRET (32+ chars), AUTH_DISABLED=0. Then run setup-neon.bat against Neon.",
+            : "Can't reach Neon. Open console.neon.tech and wait until the project is Active (free tier sleeps). Then in Vercel set DATABASE_URL with ?sslmode=require&pgbouncer=true&connect_timeout=15 (pooler host) OR use the non-pooler host (drop -pooler from the hostname).",
       },
       { status: 503 },
     );

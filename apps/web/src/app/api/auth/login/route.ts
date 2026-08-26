@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/db";
+import { prisma, withDbRetry } from "@/lib/db";
 import { verifyPassword } from "@/lib/saas/password";
 import {
   applySessionCookie,
@@ -72,12 +72,14 @@ export async function POST(req: Request) {
     }
 
     const login = parsed.data.login.trim().toLowerCase();
-    const user = await prisma.user.findFirst({
-      where: {
-        OR: [{ email: login }, { username: login }],
-      },
-      include: { subscription: true },
-    });
+    const user = await withDbRetry(() =>
+      prisma.user.findFirst({
+        where: {
+          OR: [{ email: login }, { username: login }],
+        },
+        include: { subscription: true },
+      }),
+    );
 
     if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
       await writeLoginAttempt({
